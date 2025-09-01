@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 60%;
+            background: var(--warning);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .main-content {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px var(--shadow);
+            border-left: 6px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title h2 {
+            font-size: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-content {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--dark);
+            padding: 15px 0;
+        }
+
+        .card-content .word {
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .card-content .word:hover {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .card-content .word.active {
+            background: rgba(67, 97, 238, 0.15);
+            color: var(--primary);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .new-card-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .new-card-btn:hover {
+            background: #3651d4;
+        }
+
+        .speak-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .speak-btn:hover {
+            background: #e31275;
+        }
+
+        .save-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #3bb4de;
+        }
+
+        .favorites-btn {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .favorites-btn:hover {
+            background: #2f0a8c;
+        }
+
+        .history-btn {
+            background: var(--gray);
+            color: white;
+        }
+
+        .history-btn:hover {
+            background: #5a6268;
+        }
+
+        .dictionary-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            max-width: 450px;
+            width: 90%;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .dictionary-popup h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dictionary-content {
+            margin-bottom: 25px;
+        }
+
+        .dictionary-content p {
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .phonetic {
+            color: var(--gray);
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        .meaning {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 17px;
+        }
+
+        .example {
+            color: var(--success);
+            font-style: italic;
+            border-left: 3px solid var(--success);
+            padding-left: 12px;
+            margin-top: 15px;
+        }
+
+        .close-btn {
+            background: var(--danger);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #e02d30;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
+
+        .favorites-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding: 25px;
+            overflow-y: auto;
+            animation: popIn 0.3s ease;
+        }
+
+        .favorites-panel h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .favorite-item {
+            background: var(--light);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--success);
+        }
+
+        .favorite-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .favorite-item h4 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .favorite-item p {
+            color: var(--dark);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 15px;
+            background: var(--light);
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .settings-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding: 25px;
+            animation: popIn 0.3s ease;
+        }
+
+        .settings-option {
+            margin-bottom: 20px;
+        }
+
+        .settings-option label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .settings-option select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        footer {
+            background: var(--light);
+            padding: 20px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-content {
+                font-size: 16px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .card-title h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <h1>IELTS Speaking Master</h1>
+            </div>
+            <p class="subtitle">Practice with AI-powered cue cards, pronunciation help, and vocabulary building</p>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <p>Your progress: 12/20 cards practiced</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <div class="card-title">
+                    <h2><i class="fas fa-clipboard-list"></i> Speaking Cue Card</h2>
+                    <div class="timer"><i class="fas fa-clock"></i> Time: 02:00</div>
+                </div>
+                <div class="card-content">
+                    <p id="cue-card-text">Describe a place you visited that made a strong impression on you. You should say: where it is, when you went there, what you did there, and explain why it made such a strong impression on you.</p>
+                </div>
+            </div>
+            
+            <div class="category-filter">
+                <div class="category-btn active">All Topics</div>
+                <div class="category-btn">Travel</div>
+                <div class="category-btn">Education</div>
+                <div class="category-btn">Technology</div>
+                <div class="category-btn">People</div>
+            </div>
+            
+            <div class="buttons">
+                <button class="new-card-btn" id="new-card-btn">
+                    <i class="fas fa-sync-alt"></i> New Card
+                </button>
+                <button class="speak-btn" id="speak-btn">
+                    <i class="fas fa-volume-up"></i> Read Aloud
+                </button>
+                <button class="save-btn" id="save-btn">
+                    <i class="fas fa-heart"></i> Save Card
+                </button>
+                <button class="favorites-btn" id="favorites-btn">
+                    <i class="fas fa-star"></i> Favorites
+                </button>
+                <button class="history-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>IELTS Speaking Master &copy; 2023 | Enhance your speaking skills for IELTS success</p>
+        </footer>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="dictionary-popup" id="dictionary-popup">
+        <h3><i class="fas fa-book"></i> <span id="word-title">Word</span></h3>
+        <div class="dictionary-content">
+            <p class="phonetic" id="word-phonetic">Pronunciation: /prəˌnʌn.siˈeɪ.ʃən/</p>
+            <p class="meaning" id="word-meaning">Meaning: The way in which a word is pronounced.</p>
+            <p class="example" id="word-example">"She practiced the pronunciation of difficult words before her speech."</p>
+        </div>
+        <div class="close-btn" id="close-popup">Close</div>
+    </div>
+
+    <div class="favorites-panel" id="favorites-panel">
+        <h3><i class="fas fa-star"></i> Your Saved Cue Cards</h3>
+        <div id="favorites-container">
+            <div class="favorite-item">
+                <h4>Travel & Places</h4>
+                <p>Describe a place you visited that made a strong impression on you. You should say: where it is, when you went there, what you did there, and explain why it made such a strong impression on you.</p>
+            </div>
+            <div class="favorite-item">
+                <h4>Technology</h4>
+                <p>Talk about a piece of technology you find useful. You should say: what it is, how you use it, how long you have had it, and explain why you find it useful.</p>
+            </div>
+        </div>
+        <div class="empty-state" id="empty-favorites" style="display: none;">
+            <i class="fas fa-inbox"></i>
+            <h4>No favorites yet</h4>
+            <p>Save cue cards you like by clicking the heart button</p>
+        </div>
+        <div class="close-btn" id="close-favorites">Close</div>
+    </div>
+
+    <div class="settings-panel" id="settings-panel">
+        <h3><i class="fas fa-cog"></i> Settings</h3>
+        <div class="settings-option">
+            <label for="voice-select">Text-to-Speech Voice</label>
+            <select id="voice-select">
+                <option>Default Voice</option>
+                <option>Female Voice</option>
+                <option>Male Voice</option>
+            </select>
+        </div>
+        <div class="settings-option">
+            <label for="speech-rate">Speech Rate</label>
+            <select id="speech-rate">
+                <option>Slow</option>
+                <option selected>Normal</option>
+                <option>Fast</option>
+            </select>
+        </div>
+        <div class="settings-option">
+            <label for="card-category">Default Card Category</label>
+            <select id="card-category">
+                <option>All Topics</option>
+                <option>Travel</option>
+                <option>Education</option>
+                <option>Technology</option>
+                <option>People</option>
+            </select>
+        </div>
+        <div class="close-btn" id="close-settings">Save & Close</div>
+    </div>
+
+    <script>
+        // Enhanced cue cards for IELTS speaking practice with categories
+        const cueCards = [
+            {
+                category: "Travel",
+                text: "Describe a place you visited that made a strong impression on you. You should say: where it is, when you went there, what you did there, and explain why it made such a strong impression on you."
+            },
+            {
+                category: "Skills",
+                text: "Talk about a skill you would like to learn in the future. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how this skill might be useful to you."
+            },
+            {
+                category: "People",
+                text: "Describe a person who has had a significant influence on your life. You should say: who the person is, how long you have known them, what qualities this person has, and explain why they have had such an influence on you."
+            },
+            {
+                category: "Events",
+                text: "Discuss a memorable event from your childhood. You should say: when and where it happened, who was with you, what happened, and explain why it is a memorable event for you."
+            },
+            {
+                category: "Education",
+                text: "Talk about a book that you enjoyed reading. You should say: what the book is, what it is about, why you read it, and explain what you enjoyed about this book."
+            },
+            {
+                category: "Travel",
+                text: "Describe your favorite holiday or vacation. You should say: where you went, who you went with, what you did, and explain why it was your favorite."
+            },
+            {
+                category: "Life",
+                text: "Discuss an important decision you have made in your life. You should say: what the decision was, why you had to make it, what the result was, and explain why it was important."
+            },
+            {
+                category: "Technology",
+                text: "Talk about a piece of technology you find useful. You should say: what it is, how you use it, how long you have had it, and explain why you find it useful."
+            },
+            {
+                category: "Culture",
+                text: "Describe a traditional festival or celebration in your country. You should say: what it is, when it occurs, what people do during it, and explain why it is important."
+            },
+            {
+                category: "Environment",
+                text: "Discuss an environmental problem that concerns you. You should say: what the problem is, how it affects your community, what you think causes it, and explain how it could be solved."
+            }
+        ];
+
+        // DOM elements
+        const cueCardText = document.getElementById('cue-card-text');
+        const newCardBtn = document.getElementById('new-card-btn');
+        const speakBtn = document.getElementById('speak-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const favoritesBtn = document.getElementById('favorites-btn');
+        const settingsBtn = document.getElementById('settings-btn');
+        const favoritesPanel = document.getElementById('favorites-panel');
+        const settingsPanel = document.getElementById('settings-panel');
+        const dictionaryPopup = document.getElementById('dictionary-popup');
+        const overlay = document.getElementById('overlay');
+        const closePopup = document.getElementById('close-popup');
+        const closeFavorites = document.getElementById('close-favorites');
+        const closeSettings = document.getElementById('close-settings');
+        const wordTitle = document.getElementById('word-title');
+        const wordPhonetic = document.getElementById('word-phonetic');
+        const wordMeaning = document.getElementById('word-meaning');
+        const wordExample = document.getElementById('word-example');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+
+        // Initialize saved cards from localStorage
+        let savedCards = JSON.parse(localStorage.getItem('savedCards')) || [];
+        let currentCategory = 'All Topics';
+
+        // Display a random cue card
+        function displayRandomCard() {
+            let filteredCards = cueCards;
+            
+            if (currentCategory !== 'All Topics') {
+                filteredCards = cueCards.filter(card => card.category === currentCategory);
+            }
+            
+            const randomIndex = Math.floor(Math.random() * filteredCards.length);
+            const card = filteredCards[randomIndex];
+            
+            // Add span tags around words for dictionary functionality
+            const words = card.text.split(' ');
+            const formattedText = words.map(word => {
+                // Remove punctuation from word for dictionary lookup
+                const cleanWord = word.replace(/[.,?!;:"']/g, '');
+                if (cleanWord.length > 3) { // Only make longer words clickable
+                    return `<span class="word" data-word="${cleanWord}">${word}</span>`;
+                }
+                return word;
+            }).join(' ');
+            
+            cueCardText.innerHTML = formattedText;
+            
+            // Add event listeners to word spans
+            document.querySelectorAll('.word').forEach(span => {
+                span.addEventListener('click', handleWordClick);
+            });
+            
+            // Update progress bar randomly (for demo purposes)
+            document.querySelector('.progress-bar').style.width = `${Math.floor(Math.random() * 30) + 60}%`;
+        }
+
+        // Handle word click for dictionary lookup
+        function handleWordClick(e) {
+            const word = e.target.getAttribute('data-word');
+            
+            // Remove active class from all words
+            document.querySelectorAll('.word').forEach(w => {
+                w.classList.remove('active');
+            });
+            
+            // Add active class to clicked word
+            e.target.classList.add('active');
+            
+            // In a real implementation, you would fetch from a dictionary API
+            // For this example, we'll use mock data
+            const mockData = {
+                word: word,
+                phonetic: `/mɒk ${word.toLowerCase()}/`,
+                meaning: `This is a mock definition for the word "${word}". In a real application, this would come from a dictionary API.`,
+                example: `This is a mock example sentence using the word "${word}".`
+            };
+            
+            // Update popup content
+            wordTitle.textContent = mockData.word;
+            wordPhonetic.textContent = `Pronunciation: ${mockData.phonetic}`;
+            wordMeaning.textContent = `Meaning: ${mockData.meaning}`;
+            wordExample.textContent = `Example: "${mockData.example}"`;
+            
+            // Show popup and overlay
+            dictionaryPopup.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Text-to-speech functionality
+        function speakText() {
+            const text = cueCardText.textContent;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                window.speechSynthesis.speak(utterance);
+                
+                // Change icon when speaking
+                speakBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                speakBtn.removeEventListener('click', speakText);
+                speakBtn.addEventListener('click', pauseSpeech);
+            } else {
+                alert("Your browser doesn't support text-to-speech. Please try Chrome or Edge.");
+            }
+        }
+
+        // Pause speech
+        function pauseSpeech() {
+            window.speechSynthesis.pause();
+            speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> Resume';
+            speakBtn.removeEventListener('click', pauseSpeech);
+            speakBtn.addEventListener('click', resumeSpeech);
+        }
+
+        // Resume speech
+        function resumeSpeech() {
+            window.speechSynthesis.resume();
+            speakBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+            speakBtn.removeEventListener('click', resumeSpeech);
+            speakBtn.addEventListener('click', pauseSpeech);
+        }
+
+        // Save current card to favorites
+        function saveCurrentCard() {
+            const currentCard = {
+                category: cueCards.find(card => card.text === cueCardText.textContent)?.category || "General",
+                text: cueCardText.textContent
+            };
+            
+            if (!savedCards.some(card => card.text === currentCard.text)) {
+                savedCards.push(currentCard);
+                localStorage.setItem('savedCards', JSON.stringify(savedCards));
+                
+                // Show confirmation
+                saveBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+                setTimeout(() => {
+                    saveBtn.innerHTML = '<i class="fas fa-heart"></i> Save Card';
+                }, 2000);
+            } else {
+                alert('This card is already in your favorites!');
+            }
+        }
+
+        // Show favorites panel
+        function showFavorites() {
+            favoritesPanel.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Show settings panel
+        function showSettings() {
+            settingsPanel.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        // Close all panels
+        function closePanels() {
+            favoritesPanel.style.display = 'none';
+            settingsPanel.style.display = 'none';
+            dictionaryPopup.style.display = 'none';
+            overlay.style.display = 'none';
+        }
+
+        // Set category filter
+        function setCategory(e) {
+            categoryButtons.forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            currentCategory = e.target.textContent;
+            displayRandomCard();
+        }
+
+        // Event listeners
+        newCardBtn.addEventListener('click', displayRandomCard);
+        speakBtn.addEventListener('click', speakText);
+        saveBtn.addEventListener('click', saveCurrentCard);
+        favoritesBtn.addEventListener('click', showFavorites);
+        settingsBtn.addEventListener('click', showSettings);
+        closePopup.addEventListener('click', closePanels);
+        closeFavorites.addEventListener('click', closePanels);
+        closeSettings.addEventListener('click', closePanels);
+        overlay.addEventListener('click', closePanels);
+        
+        // Add event listeners to category buttons
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', setCategory);
+        });
+
+        // Initialize with a random card
+        displayRandomCard();
+        
+        // Initialize timer
+        let timeLeft = 120;
+        const timerElement = document.querySelector('.timer');
+        
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.innerHTML = `<i class="fas fa-clock"></i> Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Time's up! Please stop speaking.");
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
